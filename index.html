@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="tds-code" content="TDSH-6305A9"><title>Even number counter</title><style>body{font:18px system-ui;max-width:650px;margin:60px auto;padding:20px}input,button{font:inherit;padding:10px}pre{background:#eee;padding:16px;border-radius:8px}</style></head>
+<body><h1>Even number counter</h1><p>Enter whole numbers separated by commas.</p><form id="form"><input id="nums" value="4,9,15,2" required aria-label="Numbers"><button>Calculate</button></form><pre id="result" aria-live="polite"></pre>
+<script>
+function calc(nums) {
+  const values = nums.split(',').map(x => x.trim());
+  if (values.some(x => !/^[+-]?\d+$/.test(x))) throw new Error('Enter whole numbers separated by commas.');
+  return {code: 'TDSH-6305A9', count_even: values.filter(x => BigInt(x) % 2n === 0n).length};
+}
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const result = document.getElementById('result');
+  try { result.textContent = JSON.stringify(calc(document.getElementById('nums').value), null, 2); }
+  catch (error) { result.textContent = error.message; }
+});
+document.getElementById('form').requestSubmit();
+</script></body></html>
